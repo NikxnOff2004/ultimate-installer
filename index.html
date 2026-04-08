@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ultimate Installer — Установка сборок Minecraft</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <video autoplay muted loop id="bg-video">
+        <source src="video.mp4" type="video/mp4">
+    </video>
+    <div class="hero-overlay"></div>
+
+    <!-- Приветственное окно (аналог программы) -->
+    <div id="welcomeModal" class="welcome-modal">
+        <div class="welcome-content glass">
+            <img src="logo.png" alt="Ultimate Studio" class="welcome-logo">
+            <h2>Добро пожаловать в Ultimate Installer!</h2>
+            <p>Нажмите «Продолжить», чтобы начать работу.</p>
+            <button id="continueBtn" class="btn btn-primary continue-btn">ПРОДОЛЖИТЬ</button>
+        </div>
+    </div>
+
+    <!-- Основной контент (скрыт до нажатия) -->
+    <div id="mainContent" style="display: none;">
+        <div class="hero">
+            <div class="hero-content">
+                <img src="logo.png" alt="Ultimate Studio" class="hero-logo">
+                <p class="tagline">Установка и удаление сборок Minecraft в один клик</p>
+                <div class="download-buttons">
+                    <a href="#" class="btn btn-primary" id="downloadBtn">Скачать Ultimate Installer</a>
+                    <a href="#features" class="btn btn-outline">Узнать больше</a>
+                </div>
+                <div class="version-badge">Версия 2.0 | Minecraft 1.21.7 / 26.1.1</div>
+            </div>
+        </div>
+
+        <div class="container">
+            <section id="features" class="features">
+                <h2>Возможности</h2>
+                <div class="feature-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">📦</div>
+                        <h3>Две сборки</h3>
+                        <p>Ultimate Vision Pack (NeoForge 1.21.7) и Astralix Pack (Fabric 26.1.1)</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">🎮</div>
+                        <h3>Выборочная установка</h3>
+                        <p>Моды, шейдеры, ресурс-паки — только то, что нужно</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">🚀</div>
+                        <h3>Автозапуск лаунчера</h3>
+                        <p>После установки сразу запускает TLauncher</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">⚡</div>
+                        <h3>Простота</h3>
+                        <p>Интуитивно понятный интерфейс, установка в один клик</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="screenshots">
+                <h2>Интерфейс программы</h2>
+                <div class="screenshot-grid">
+                    <div class="screenshot-card">
+                        <img src="screenshot1.png" alt="Главный экран" onclick="openModal(this.src)">
+                        <p>Стеклянный дизайн, две колонки</p>
+                    </div>
+                    <div class="screenshot-card">
+                        <img src="screenshot2.png" alt="Выбор сборки" onclick="openModal(this.src)">
+                        <p>Выбор сборки и компонентов</p>
+                    </div>
+                    <div class="screenshot-card">
+                        <img src="screenshot3.png" alt="Процесс установки" onclick="openModal(this.src)">
+                        <p>Прогресс и логи</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="cta">
+                <h2>Готово к установке?</h2>
+                <p>Скачайте Ultimate Installer и начните играть уже сегодня</p>
+                <a href="#" class="btn btn-primary" id="downloadBtn2">Скачать сейчас</a>
+            </section>
+
+            <footer>
+                <p>© Ultimate Studio — создаём игровые сборки</p>
+                <p class="small">Программа создана без навыков программирования, с помощью нейросетей</p>
+            </footer>
+        </div>
+    </div>
+
+    <!-- Модальное окно для увеличения скриншотов -->
+    <div id="modal" class="modal" onclick="closeModal()">
+        <span class="close">&times;</span>
+        <img class="modal-content" id="modalImg">
+    </div>
+
+    <!-- Фоновая музыка -->
+    <audio id="bg-music" loop preload="auto">
+        <source src="music.mp3" type="audio/mpeg">
+    </audio>
+</body>
+</html>
